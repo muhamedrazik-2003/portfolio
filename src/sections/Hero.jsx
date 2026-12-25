@@ -1,7 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import IconPill from "../components/IconPill";
-import { SiGithub, SiInstagram } from "react-icons/si";
+import { SiGithub, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { SlSocialLinkedin } from "react-icons/sl";
+import { FileUser, MailSend } from "lucide-react";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -105,11 +106,39 @@ function Hero() {
             />
           </div>
         </div>
+
+        <div className="hidden md:flex flex-col fixed top-8 right-8 bottom-8 justify-between">
+          <div className="flex flex-col items-center gap-8">
+             <div
+              className={`w-[2px] rounded-full h-40 bg-muted-foreground/50`}
+            />
+
+            <IconPill
+              link={"https://wa.me/971568242328"}
+              Icon={SiWhatsapp}
+              label={"WhatsApp"}
+              labelside="left"
+            />
+            <IconPill
+              link={"https://github.com/muhamedrazik-2003"}
+              Icon={MailSend}
+              label={"Email"}
+              labelside="left"
+            />
+
+            <IconPill
+              link={"https://github.com/muhamedrazik-2003"}
+              Icon={FileUser}
+              label={"Resume"}
+              labelside="left"
+            />
+          </div>
+        </div>
       </header>
 
       {/* <!-- left and right fixed section --> */}
 
-      <div className="right-fixed">
+      {/* <div className="right-fixed">
         <ul>
           <li id="vertical">_____________________</li>
           <li id="email">
@@ -118,13 +147,13 @@ function Hero() {
             </a>
           </li>
         </ul>
-        {/* cv button container */}
+        cv button container
         <div className="cv-section">
           <a id="cv" href="">
             CV
           </a>
         </div>
-      </div>
+      </div> */}
     </>
   );
 }

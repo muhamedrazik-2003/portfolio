@@ -1,4 +1,4 @@
-function IconPill({ link, label, Icon }) {
+function IconPill({ link, label, Icon, labelside = "right" }) {
   return (
     <a
       href={link}
@@ -11,19 +11,22 @@ function IconPill({ link, label, Icon }) {
 
       <span
         aria-hidden="true"
-        className="
-          absolute -z-0
-          -top-[10px] -left-3
+        className={`
+            absolute -z-0
+          -top-[10px] 
+          ${labelside === "right" ? "-left-3" : "-right-3"}
           overflow-hidden whitespace-nowrap
           scale-x-0 opacity-0
           rounded-full bg-muted/50
-          pr-5
-          py-2 pl-11
+          py-2
+          ${labelside === "right" ? "pl-11" : "pr-11"}
+          ${labelside === "right" ? "pr-5" : "pl-5"}
+          
           transition-[width,opacity,padding]
           duration-300 ease-out
           group-hover:scale-x-100
           group-hover:opacity-100
-        "
+          `}
       >
         {label}
       </span>
