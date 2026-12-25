@@ -1,4 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
+import IconPill from "../components/IconPill";
+import { SiGithub, SiInstagram } from "react-icons/si";
+import { SlSocialLinkedin } from "react-icons/sl";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -35,18 +38,7 @@ function Hero() {
   return (
     <>
       <header id="home" className="w-full max-w-6xl px-4">
-        {/* <div className="logo">
-          <a href="#home">
-            <img
-              id="logo"
-              src="./images/razik logo (black).png"
-              width="40px"
-              alt=""
-            />
-          </a>
-        </div> */}
-
-        <div className="fixed left-1/2 top-8 -translate-x-1/2 rounded-full bg-muted/50 px-2 py-2 backdrop-blur-2xl shadow-[0_4px_12px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.08)]">
+        <div className="hidden md:block md:fixed left-1/2 top-8 -translate-x-1/2 rounded-full bg-muted/50 px-2 py-2 backdrop-blur-2xl shadow-[0_4px_12px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.08)]">
           <nav
             ref={navRef}
             className="relative flex items-center gap-2 text-sm font-medium"
@@ -78,29 +70,45 @@ function Hero() {
             />
           </nav>
         </div>
+
+        <div className="hidden md:flex flex-col fixed top-8 left-8 bottom-8 justify-between">
+          <div className="">
+            <a href="#home">
+              <img
+                id="logo"
+                src="./images/razik logo (black).png"
+                width="40px"
+                alt=""
+              />
+            </a>
+          </div>
+
+          <div className="flex flex-col items-center gap-8">
+            <IconPill
+              link={"https://github.com/muhamedrazik-2003"}
+              Icon={SiGithub}
+              label={"Github"}
+            />
+            <IconPill
+              link={"https://www.linkedin.com/in/muhamed-razik"}
+              Icon={SlSocialLinkedin}
+              label={"LinkedIn"}
+            />
+            <IconPill
+              link={"https://www.instagram.com/mohd__raziq"}
+              Icon={SiInstagram}
+              label={"Instagram"}
+            />
+
+            <div
+              className={`w-[2px] rounded-full h-40 bg-muted-foreground/50`}
+            />
+          </div>
+        </div>
       </header>
 
       {/* <!-- left and right fixed section --> */}
-      <div className="left-fixed">
-        <ul>
-          <li>
-            <a href="https://github.com/MuhamedRazik">
-              <i className="fa-brands fa-github"></i>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/muhamed-razik/">
-              <i className="fa-brands fa-linkedin-in"></i>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.instagram.com/mohd__raziq/">
-              <i className="fa-brands fa-instagram"></i>
-            </a>
-          </li>
-          <li id="vertical">_______________________</li>
-        </ul>
-      </div>
+
       <div className="right-fixed">
         <ul>
           <li id="vertical">_____________________</li>

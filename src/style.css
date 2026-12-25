@@ -37,71 +37,70 @@
 
 /* Light theme */
 :root {
-  --background: #F9F8F6;
-  --foreground: #24212A;
+  --background: #f9f8f6;
+  --foreground: #24212a;
 
-  --card: #FFFFFF;
-  --card-foreground: #24212A;
+  --card: #ffffff;
+  --card-foreground: #24212a;
 
-  --popover: #FFFFFF;
-  --popover-foreground: #24212A;
+  --popover: #ffffff;
+  --popover-foreground: #24212a;
 
-  --primary: #9333EA;
-  --primary-foreground: #FFFFFF;
+  --primary: #9333ea;
+  --primary-foreground: #ffffff;
 
-  --secondary: #F0ECF5;
+  --secondary: #f0ecf5;
   --secondary-foreground: #393142;
 
-  --muted: #F0ECF5;
-  --muted-foreground: #77717F;
+  --muted: #f0ecf5;
+  --muted-foreground: #77717f;
 
-  --accent: #EDE5F7;
-  --accent-foreground: #7E22CE;
+  --accent: #ede5f7;
+  --accent-foreground: #7e22ce;
 
-  --destructive: #DC2626;
+  --destructive: #dc2626;
 
-  --border: #DED9E5;
-  --input: #DED9E5;
-  --ring: #9333EA;
+  --border: #ded9e5;
+  --input: #ded9e5;
+  --ring: #9333ea;
 
-  --highlight: #9333EA;
-  --surface: #FFFFFF;
+  --highlight: #9333ea;
+  --surface: #ffffff;
 
   --radius: 0.75rem;
 }
 
 /* Dark theme */
 .dark {
-
   --background: #000000;
-  --foreground: #FFFFFF;
+  --foreground: #ffffff;
 
-  --card: #1A1A1A;
-  --card-foreground: #FFFFFF;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
 
-  --popover: #1A1A1A;
-  --popover-foreground: #FFFFFF;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
 
-  --primary: #7300CB;
-  --primary-foreground: #FFFFFF;
+  --primary: #7300cb;
+  --primary-foreground: #ffffff;
 
-  --secondary: #2C2C2C;
-  --secondary-foreground: #FFFFFF;
+  --secondary: #2c2c2c;
+  --secondary-foreground: #ffffff;
 
-  --muted: #2C2C2C;
-  --muted-foreground: #FFFFFF;
+  --muted: #2c2c2c;
+  --muted-foreground: #ffffff;
 
-  --accent: #3A2050;
-  --accent-foreground: #C084FC;
+  --accent: #3a2050;
+  --accent-foreground: #c084fc;
 
-  --destructive: #EF4444;
+  --destructive: #ef4444;
 
-  --border: #2C2C2C;
-  --input: #2C2C2C;
-  --ring: #7300CB;
+  --border: #2c2c2c;
+  --input: #2c2c2c;
+  --ring: #7300cb;
 
-  --highlight: #7300CB;
-  --surface: #1A1A1A;
+  --highlight: #7300cb;
+  --surface: #1a1a1a;
 }
 
 @layer base {
@@ -122,7 +121,7 @@
     list-style-type: none;
     text-decoration: none;
     color: white;
-    transition: 0.3s;
+    /* transition: 0.3s; */
   }
   li {
     padding: 2px;
@@ -183,9 +182,6 @@
     word-spacing: 5px;
     font-weight: 800;
   }
-  span {
-    color: #7300cb;
-  }
 
   /* right and left fixed section */
   .left-fixed {
@@ -204,12 +200,13 @@
     padding: 20px;
     z-index: 1000;
   }
+
   i {
     font-size: 1.2rem;
-    margin-bottom: 30px;
     color: white;
     transition: 0.2s;
   }
+
   .right-fixed i {
     margin-top: 30px;
   }
