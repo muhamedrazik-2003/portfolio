@@ -49,7 +49,7 @@ function App() {
             </p>
           </div>
           <div id="aboutme-image">
-            <img src="./images/profile photo.jpg" alt="my photo" />
+            <img src="/images/profile photo.jpg" alt="my photo" />
           </div>
         </div>
       </section>
@@ -85,7 +85,7 @@ function App() {
           <div className="projects-section">
             <div className="proj-container proj-odd">
               <div className="page-image">
-                <img src="./images/calculator website  image.png" alt="" />
+                <img src="/images/calculator website  image.png" alt="" />
               </div>
               <div className="page-description">
                 <div className="description-upper">
@@ -138,13 +138,13 @@ function App() {
                 </div>
               </div>
               <div className="page-image">
-                <img src="./images/etch a sketch website image.png" alt="" />
+                <img src="/images/etch a sketch website image.png" alt="" />
               </div>
             </div>
             {/* <!-- project 3 --> */}
             <div className="proj-container proj-odd">
               <div className="page-image">
-                <img src="./images/facebook old.jpg" alt="" />
+                <img src="/images/facebook old.jpg" alt="" />
               </div>
               <div className="page-description">
                 <div className="description-upper">
@@ -171,7 +171,7 @@ function App() {
             {/* <!-- project 4 --> */}
             <div className="proj-container proj-current">
               <div className="page-image proj-img-current">
-                <img src="./images/apple clone website.png" alt="" />
+                <img src="/images/apple clone website.png" alt="" />
               </div>
               <div className="page-description description-current">
                 <div className="description-upper">
