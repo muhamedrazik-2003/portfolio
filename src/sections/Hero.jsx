@@ -1,14 +1,16 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import IconPill from "../components/IconPill";
+import IconPill from "@/components/IconPill";
 import { SiGithub, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { SlSocialLinkedin } from "react-icons/sl";
 import { FileUser, MailSend } from "lucide-react";
+import useActiveSection from "@/hooks/useActiveSection";
+import { capitalize } from "../utilities/helper";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "about", href: "#about" },
+  { name: "skills", href: "#skills" },
+  { name: "projects", href: "#projects" },
+  { name: "contact", href: "#contact" },
 ];
 
 const socialLinks = [
@@ -18,18 +20,22 @@ const socialLinks = [
 ];
 
 function Hero() {
-  const [activeLink, setActiveLink] = useState("About");
+  // const [activeSection, setActiveLink] = useState("about");
   const [pillStyle, setPillStyle] = useState({});
   const [hoveredLink, setHoveredLink] = useState(null);
   const [navbarIsHidden, setNavbarIsHidden] = useState(false);
 
   const heroSectionRef = useRef(null);
-
   const navRef = useRef(null);
   const linkRefs = useRef({});
 
+  const sectionIds = navLinks.map((navLink) => navLink.href.slice(1));
+
+  console.log("sectionsID : ", sectionIds);
+  const activeSection = useActiveSection({ sectionIds });
+
   useLayoutEffect(() => {
-    const activeElement = linkRefs.current[activeLink];
+    const activeElement = linkRefs.current[activeSection];
 
     if (activeElement) {
       setPillStyle({
@@ -37,7 +43,7 @@ function Hero() {
         transform: `translateX(${activeElement.offsetLeft}px)`,
       });
     }
-  }, [activeLink]);
+  }, [activeSection]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -81,7 +87,7 @@ function Hero() {
             className="relative flex items-center gap-2 text-sm font-medium"
           >
             {navLinks.map((link) => {
-              const isActive = activeLink === link.name;
+              const isActive = activeSection === link.name;
               const isHovered = hoveredLink === link.name;
 
               const isRaised = (isActive && hoveredLink === null) || isHovered;
@@ -91,12 +97,12 @@ function Hero() {
                   key={link.name}
                   ref={(el) => (linkRefs.current[link.name] = el)}
                   href={link.href}
-                  onClick={() => setActiveLink(link.name)}
+                  // onClick={() => setActiveLink(link.name)}
                   onMouseEnter={() => setHoveredLink(link.name)}
                   onMouseLeave={() => setHoveredLink(null)}
                   className={`relative z-10 rounded-full px-4 py-2 transition-colors ${isRaised ? "hover:scale-105 text-foreground transition-transform duration-200 ease-in-out" : "scale-100 text-muted-foreground/50"} ${isHovered && !isActive && "hover:bg-muted/50"} ${isActive && hoveredLink === null && "scale-105"}`}
                 >
-                  {link.name}
+                  {capitalize(link.name)}
                 </a>
               );
             })}
