@@ -168,10 +168,6 @@
   nav li:hover {
     transform: translateY(-5px);
   }
-  .introduction {
-    max-width: 1020px;
-    margin: 100px 160px 160px;
-  }
   .introduction h1 {
     font-size: clamp(0.8rem, 2.5vw, 3rem);
     line-height: clamp(1rem, 3.5vw, 3rem);

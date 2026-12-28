@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import IconPill from "../components/IconPill";
 import { SiGithub, SiInstagram, SiWhatsapp } from "react-icons/si";
 import { SlSocialLinkedin } from "react-icons/sl";
@@ -21,6 +21,9 @@ function Hero() {
   const [activeLink, setActiveLink] = useState("About");
   const [pillStyle, setPillStyle] = useState({});
   const [hoveredLink, setHoveredLink] = useState(null);
+  const [navbarIsHidden, setNavbarIsHidden] = useState(false);
+
+  const heroSectionRef = useRef(null);
 
   const navRef = useRef(null);
   const linkRefs = useRef({});
@@ -36,10 +39,43 @@ function Hero() {
     }
   }, [activeLink]);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setNavbarIsHidden(!entry.isIntersecting);
+
+        console.log("hero is intersecting :", entry.isIntersecting);
+      },
+      {
+        threshold: 0,
+      },
+    );
+
+    const heroSection = heroSectionRef.current;
+
+    if (heroSection) observer.observe(heroSection);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <header id="home" className="w-full max-w-6xl px-4">
-        <div className="hidden md:block md:fixed left-1/2 top-8 -translate-x-1/2 rounded-full bg-muted/50 px-2 py-2 backdrop-blur-2xl shadow-[0_4px_12px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.08)]">
+      <header ref={heroSectionRef} id="home" className="w-full max-w-6xl px-4">
+        <div
+          className={`
+           hidden md:block md:fixed left-1/2 top-6
+           -translate-x-1/2 rounded-full
+           bg-muted/50 px-2 py-2 backdrop-blur-2xl
+           shadow-[0_4px_12px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.08)]
+           transition-all duration-300 ease-out
+           ${
+             navbarIsHidden
+               ? "translate-y-0 opacity-100"
+               : "-translate-y-[20px] opacity-0 pointer-events-none"
+           }
+  `}
+        >
+          {/* navigation tab */}
           <nav
             ref={navRef}
             className="relative flex items-center gap-2 text-sm font-medium"
@@ -66,21 +102,26 @@ function Hero() {
             })}
 
             <div
-              className="absolute inset-y-0 left-0 rounded-full bg-primary/50 transition-all duration-300 ease-in-out"
+              className="absolute inset-y-0 left-0 rounded-full bg-primary/50 transition-all duration-200 ease-in-out"
               style={pillStyle}
             />
           </nav>
         </div>
 
+        <div className="introduction px-16 py-34">
+          <h1>
+            Hi there, I'm Muhamed Razik. <br />
+            Full Stack (MEARN) <span>Developer / Intern</span>, <br />
+            Minimalist and Dark Theme lover who loves building cool stuffs with
+            Code.
+          </h1>
+        </div>
+
+        {/* left floating bar */}
         <div className="hidden md:flex flex-col fixed top-8 left-8 bottom-8 justify-between">
           <div className="">
             <a href="#home">
-              <img
-                id="logo"
-                src="./images/razik logo (black).png"
-                width="40px"
-                alt=""
-              />
+              <img id="logo" src="/favicon.png" width="36px" alt="" />
             </a>
           </div>
 
@@ -107,9 +148,10 @@ function Hero() {
           </div>
         </div>
 
+        {/* right floating bar */}
         <div className="hidden md:flex flex-col fixed top-8 right-8 bottom-8 justify-between">
           <div className="flex flex-col items-center gap-8">
-             <div
+            <div
               className={`w-[2px] rounded-full h-40 bg-muted-foreground/50`}
             />
 
@@ -135,25 +177,6 @@ function Hero() {
           </div>
         </div>
       </header>
-
-      {/* <!-- left and right fixed section --> */}
-
-      {/* <div className="right-fixed">
-        <ul>
-          <li id="vertical">_____________________</li>
-          <li id="email">
-            <a href="mailto:muhamedrazik061@gmail.com">
-              <i className="fa-regular fa-envelope"></i>
-            </a>
-          </li>
-        </ul>
-        cv button container
-        <div className="cv-section">
-          <a id="cv" href="">
-            CV
-          </a>
-        </div>
-      </div> */}
     </>
   );
 }

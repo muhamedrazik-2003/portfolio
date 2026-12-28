@@ -6,14 +6,7 @@ function App() {
     <>
       <Hero />
 
-      <div className="introduction">
-        <h1>
-          Hi there, I'm Muhamed Razik. <br />
-          Full Stack (MEARN) <span>Developer / Intern</span>, <br />
-          Minimalist and Dark Theme lover who loves building cool stuffs with
-          Code.
-        </h1>
-      </div>
+     
 
       {/* <!-- about section --> */}
       <section id="about">
