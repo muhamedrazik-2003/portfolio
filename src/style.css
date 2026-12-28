@@ -72,7 +72,7 @@
 
 /* Dark theme */
 .dark {
-  --background: #000000;
+  --background: #1e1e1e;
   --foreground: #ffffff;
 
   --card: #1a1a1a;
@@ -88,7 +88,7 @@
   --secondary-foreground: #ffffff;
 
   --muted: #2c2c2c;
-  --muted-foreground: #ffffff;
+  --muted-foreground: #afaeae;
 
   --accent: #3a2050;
   --accent-foreground: #c084fc;
@@ -114,6 +114,21 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  .portfolio-background {
+    background:
+      radial-gradient(
+        ellipse at 15% 15%,
+        rgba(147, 51, 234, 0.07),
+        transparent 40%
+      ),
+      radial-gradient(
+        ellipse at 85% 55%,
+        rgba(168, 85, 247, 0.05),
+        transparent 38%
+      ),
+      #f9f8f6;
   }
 
   li,
@@ -168,11 +183,7 @@
   nav li:hover {
     transform: translateY(-5px);
   }
-  .introduction h1 {
-    font-size: clamp(0.8rem, 2.5vw, 3rem);
-    line-height: clamp(1rem, 3.5vw, 3rem);
-    font-weight: 700;
-  }
+  
   .introduction span {
     color: #7300cb;
     word-spacing: 5px;

@@ -7,7 +7,6 @@ function App() {
       <Hero />
 
      
-
       {/* <!-- about section --> */}
       <section id="about">
         <h2>Who am I.</h2>

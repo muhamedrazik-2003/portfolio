@@ -12,6 +12,7 @@ function IconPill({ link, label, Icon, labelside = "right" }) {
       <span
         aria-hidden="true"
         className={`
+          hidden md:block
             absolute -z-0
           -top-[10px] 
           ${labelside === "right" ? "-left-3" : "-right-3"}
