@@ -7,7 +7,7 @@ function IconPill({ link, label, Icon, labelside = "right" }) {
       aria-label="Visit my GitHub profile"
       className="relative group inline-flex cursor-pointer"
     >
-      <Icon className="fa-brands fa-github relative z-10 transition-all duration-200 group-hover:scale-110 group-hover:text-primary size-5" />
+      <Icon className="fa-brands fa-github relative z-10 transition-all duration-200 group-hover:scale-110 group-hover:text-primary size-7 md:size-5" />
 
       <span
         aria-hidden="true"

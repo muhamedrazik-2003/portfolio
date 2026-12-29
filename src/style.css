@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Comforter+Brush&family=Fira+Code:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Color+Emoji&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Outfit:wght@100..900&family=Sulphur+Point:wght@300;400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap");
 
 @import "tailwindcss";
 
@@ -72,7 +72,7 @@
 
 /* Dark theme */
 .dark {
-  --background: #1e1e1e;
+  --background: #0e0d0d;
   --foreground: #ffffff;
 
   --card: #1a1a1a;
@@ -88,7 +88,7 @@
   --secondary-foreground: #ffffff;
 
   --muted: #2c2c2c;
-  --muted-foreground: #afaeae;
+  --muted-foreground: #777676;
 
   --accent: #3a2050;
   --accent-foreground: #c084fc;
@@ -101,6 +101,21 @@
 
   --highlight: #7300cb;
   --surface: #1a1a1a;
+}
+
+@layer utilities {
+  .font-bebas {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .font-space-grotesk {
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+  }
 }
 
 @layer base {
@@ -183,7 +198,7 @@
   nav li:hover {
     transform: translateY(-5px);
   }
-  
+
   .introduction span {
     color: #7300cb;
     word-spacing: 5px;

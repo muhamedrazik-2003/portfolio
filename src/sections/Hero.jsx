@@ -32,7 +32,6 @@ const socialLinks = [
 ];
 
 function Hero() {
-  // const [activeSection, setActiveLink] = useState("about");
   const [pillStyle, setPillStyle] = useState({});
   const [hoveredLink, setHoveredLink] = useState(null);
   const [navbarIsHidden, setNavbarIsHidden] = useState(false);
@@ -113,7 +112,7 @@ function Hero() {
       <header
         ref={heroSectionRef}
         id="home"
-        className="w-full max-w-6xl px-6 md:px-20 md:mt-30"
+        className="w-full max-w-6xl px-6 md:px-20 md:mt-30 relative"
       >
         {/*desktop navigation tab */}
         <div
@@ -121,7 +120,7 @@ function Hero() {
            hidden md:block md:fixed left-1/2 top-6
            -translate-x-1/2 rounded-full
            bg-muted/50 px-2 py-2 backdrop-blur-2xl
-           shadow-[0_4px_12px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.08)]
+           shadow-[0_4px_12px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.08)]
            transition-all duration-300 ease-out
            ${
              navbarIsHidden
@@ -148,7 +147,7 @@ function Hero() {
                   // onClick={() => setActiveLink(link.name)}
                   onMouseEnter={() => setHoveredLink(link.name)}
                   onMouseLeave={() => setHoveredLink(null)}
-                  className={`relative z-10 rounded-full px-4 py-2 transition-colors ${isRaised ? "hover:scale-105 text-foreground transition-transform duration-200 ease-in-out" : "scale-100 text-muted-foreground/50"} ${isHovered && !isActive && "hover:bg-muted/50"} ${isActive && hoveredLink === null && "scale-105"}`}
+                  className={`relative z-10 rounded-full px-4 py-2 transition-colors ${isRaised ? "hover:scale-105 text-foreground transition-transform duration-200 ease-in-out" : "scale-100 text-muted-foreground"} ${isHovered && !isActive && "hover:bg-muted/50"} ${isActive && hoveredLink === null && "scale-105"}`}
                 >
                   {capitalize(link.name)}
                 </a>
@@ -163,9 +162,9 @@ function Hero() {
         </div>
 
         {/* Mobile navigation */}
-        <div className="mb-6 md:hidden">
+        <div className="mb-6 md:hidden absolute right-5">
           <a href="#home">
-            <img id="logo" src="/favicon.png" width="36px" alt="" />
+            <img id="logo" src="/favicon.png" width="50px" alt="" />
           </a>
         </div>
 
@@ -262,8 +261,9 @@ function Hero() {
           </div>
         )}
 
+        {/* hero section main contents */}
         <div className="space-y-8 md:space-y-6">
-          <div className="flex flex-col md:flex-row flex-wrap md:items-center gap-x-1 gap-y-2 text-lg">
+          <div className="flex flex-col md:flex-row flex-wrap md:items-center gap-x-1 gap-y-2 text-lg text-muted-foreground">
             <span className="text-foreground">Muhamed Razik</span>
             <Dot className="w-7 h-7 shrink-0 hidden md:block" />
             <span>Full Stack Developer</span>
@@ -290,17 +290,12 @@ function Hero() {
               View Projects
             </Button>
 
-            <Button
-            disabled
-              // icon={FileUser}
-              iconPosition="right"
-              variant="secondary"
-            >
+            <Button disabled iconPosition="right" variant="secondary">
               View Resume
             </Button>
           </div>
 
-          <div className="flex items-center gap-4 md:hidden">
+          <div className="flex items-center gap-6 md:hidden">
             <IconPill
               link={"https://github.com/muhamedrazik-2003"}
               Icon={SiGithub}
@@ -312,15 +307,15 @@ function Hero() {
               label={"LinkedIn"}
             />
             <IconPill
-              link={"https://wa.me/971568242328"}
-              Icon={SiWhatsapp}
-              label={"WhatsApp"}
-              labelside="left"
-            />
-            <IconPill
               link={"https://github.com/muhamedrazik-2003"}
               Icon={Mail}
               label={"Email"}
+              labelside="left"
+            />
+            <IconPill
+              link={"https://wa.me/971568242328"}
+              Icon={SiWhatsapp}
+              label={"WhatsApp"}
               labelside="left"
             />
             <IconPill
@@ -410,6 +405,10 @@ function Hero() {
             />
           </div>
         </div>
+
+        {/* background typography */}
+        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 top-25  md:-top-30 -left-25 md:-left-10 opacity-4  text-muted-foreground font-bebas">MUHAMED</div>
+        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 bottom-10 md:-bottom-30 -right-5 md:-right-10 opacity-4  text-muted-foreground font-bebas">RAZIK</div>
       </header>
     </>
   );
