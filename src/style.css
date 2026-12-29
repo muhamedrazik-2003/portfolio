@@ -198,7 +198,7 @@
     font-weight: 800;
   }
   p {
-    @apply leading-7 tracking-normal text-pretty
+    @apply leading-7 tracking-normal text-pretty;
   }
 
   /* right and left fixed section */
@@ -310,20 +310,6 @@
     line-height: 1.5rem;
     word-spacing: 3px;
   }
-  .skill-items {
-    display: grid;
-    grid-template-columns: auto auto auto auto;
-    justify-content: space-between;
-    margin: 70px 10px 150px;
-    row-gap: 35px;
-  }
-  .skill-items li {
-    list-style: circle;
-    color: #6f00ff;
-  }
-  #skills > ul .not-yet {
-    color: grey;
-  }
 
   /* project section */
   .projects-section {
@@ -337,25 +323,22 @@
     padding: 70px 40px;
   }
   .proj-odd {
-    grid-template-columns: 60% auto;
+    @apply md:grid-cols-[60%_1fr];
   }
   .proj-even {
-    grid-template-columns: auto 60%;
+    @apply md:grid-cols-[1fr_60%];
   }
   .page-image img {
     width: 100%;
     border-radius: 10px;
   }
   .page-description {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    flex-direction: column;
-    text-align: right;
+    @apply my-[40px] md:my-0 md:ml-[40px]
   }
   .description-even {
     align-items: flex-start;
     text-align: left;
+    margin-left: 0px;
   }
   .description-current {
     align-items: center;

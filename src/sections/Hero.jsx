@@ -113,7 +113,7 @@ function Hero() {
       <header
         ref={heroSectionRef}
         id="home"
-        className="w-full max-w-6xl px-6 md:px-20 md:mt-30 relative mx-auto"
+        className="w-full max-w-6xl px-6 md:px-20 mt-12 md:mt-30 relative mx-auto"
       >
         {/*desktop navigation tab */}
         <div

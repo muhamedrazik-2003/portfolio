@@ -72,73 +72,28 @@ function App() {
       <Experience />
       <Education />
 
-      {/* <!-- about section --> */}
-      {/* <section id="about">
-        <h2>Who am I.</h2>
-
-        <div className="about-me">
-          <div className="aboutme-content">
-            <p>
-              Hello! My name is Muhamed Razik. I'm a 21-year-old intern at
-              Luminar Technolab - Calicut, currently focusing on mastering the
-              ME(A)RN stack. My goal is to become highly skilled at building
-              efficient and scalable web applications.{" "}
-              <span>
-                I recently graduated in Bachelor of computer Application (BCA)
-                from Bangalore North University
-              </span>
-              .
-            </p>
-            <br />
-            <p>
-              My love for coding started after watching actors do cool things
-              with code in movies. My first thought was, "Whoa, he looks so
-              cool—I want to be like that!" Even though I had an interest in
-              coding, I truly started learning at the beginning of my bachelor's
-              degree. From that moment, I knew I wanted to be a developer who
-              brings cool ideas to life through code. Now, here I am, pushing
-              myself to become a master developer.
-            </p>
-            <br />
-            <p>
-              What keeps me going is the extreme happiness and excitement I feel
-              every time I solve a problem or get my code right. I never get
-              bored of that feeling, and it fuels my passion for continuous
-              learning.
-            </p>
-            <br />
-            <p>
-              My Preferences include minimalism, Dark Theme and Rounded
-              typography
-            </p>
-          </div>
-          <div id="aboutme-image">
-            <img src="/images/profile photo.jpg" alt="my photo" />
-          </div>
-        </div>
-      </section> */}
       {/* <!-- div added for "Back to Top" button funtioning --> */}
       <div className="back-to-top">
         {/* <!--skill section  --> */}
         <section id="skills">
-          <h2>Skills I've Acquired.</h2>
+          <h2 className="px-6">Skills I've Acquired.</h2>
 
-          <p className="skill-content">
+          <p className="text-muted-foreground px-6">
             Throughout the years i have gained a lot of knowledge and have been
             constantly practicing and applying it to master coding. In my free
             time, I work on side projects,which have greatly improved my
             understanding of how code works.
           </p>
-          <ul className="skill-items">
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 gap-y-8 justify-between mt-20 px-6">
             {skills.map((skill) => (
-              <li key={skill}>{skill}</li>
+              <li key={skill} className="list-item text-primary px-5 py-3 bg-muted/20 rounded-2xl md:text-center ">{skill}</li>
             ))}
           </ul>
         </section>
 
         {/* <!-- project section --> */}
         <section id="projects">
-          <div>
+          <div className="px-6">
             <h2 className="mb-2">What I've been working on.</h2>
             <p className="text-sm text-amber-400/50 mb-6">
               This section is currently under updation and currently shown are
@@ -257,7 +212,7 @@ function App() {
         </section>
 
         {/* <!-- contact section --> */}
-        <section id="contact">
+        <section id="contact" className="px-6">
           <h2>Connect with Me</h2>
           <p className="contact-content">
             If you are looking for a Developer or just want to Connect. Feel
