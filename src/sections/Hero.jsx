@@ -19,7 +19,7 @@ import Button from "../components/Button";
 import TextPill from "../components/TextPill";
 
 const navLinks = [
-  { name: "about", href: "#about" },
+  { name: "experience", href: "#experience" },
   { name: "skills", href: "#skills" },
   { name: "projects", href: "#projects" },
   { name: "contact", href: "#contact" },
@@ -97,6 +97,7 @@ function Hero() {
       },
       {
         threshold: 0,
+        rootMargin : "0px 0px -50% 0px",
       },
     );
 
@@ -112,7 +113,7 @@ function Hero() {
       <header
         ref={heroSectionRef}
         id="home"
-        className="w-full max-w-6xl px-6 md:px-20 md:mt-30 relative"
+        className="w-full max-w-6xl px-6 md:px-20 md:mt-30 relative mx-auto"
       >
         {/*desktop navigation tab */}
         <div
@@ -407,8 +408,8 @@ function Hero() {
         </div>
 
         {/* background typography */}
-        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 top-25  md:-top-30 -left-25 md:-left-10 opacity-4  text-muted-foreground font-bebas">MUHAMED</div>
-        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 bottom-10 md:-bottom-30 -right-5 md:-right-10 opacity-4  text-muted-foreground font-bebas">RAZIK</div>
+        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 top-25  md:-top-30 -left-25 md:-left-20 opacity-4  text-muted-foreground/50 font-bebas pointer-events-none -z-1000">MUHAMED</div>
+        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 bottom-10 md:-bottom-30 -right-5 md:-right-20 opacity-4  text-muted-foreground/50 font-bebas pointer-events-none -z-1000">RAZIK</div>
       </header>
     </>
   );
