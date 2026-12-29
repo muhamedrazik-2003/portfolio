@@ -60,9 +60,9 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="w-full max-w-6xl px-6 md:px-20 md:mt-35 mx-auto space-y-10"
+      className="w-full max-w-6xl px-6 md:px-20 md:mt-30 mx-auto space-y-10"
     >
-      <h2 className="font-semibold tracking-tight">Work & Contributions.</h2>
+      <h2 className="font-semibold tracking-tight">Experience.</h2>
 
       <article className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-5 md:gap-10">

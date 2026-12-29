@@ -20,6 +20,7 @@ import TextPill from "../components/TextPill";
 
 const navLinks = [
   { name: "experience", href: "#experience" },
+  { name: "education", href: "#education" },
   { name: "skills", href: "#skills" },
   { name: "projects", href: "#projects" },
   { name: "contact", href: "#contact" },
@@ -97,7 +98,6 @@ function Hero() {
       },
       {
         threshold: 0,
-        rootMargin : "0px 0px -50% 0px",
       },
     );
 
@@ -408,8 +408,8 @@ function Hero() {
         </div>
 
         {/* background typography */}
-        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 top-25  md:-top-30 -left-25 md:-left-20 opacity-4  text-muted-foreground/50 font-bebas pointer-events-none -z-1000">MUHAMED</div>
-        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 bottom-10 md:-bottom-30 -right-5 md:-right-20 opacity-4  text-muted-foreground/50 font-bebas pointer-events-none -z-1000">RAZIK</div>
+        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 top-25  md:-top-30 -left-25 md:-left-20 opacity-4  text-muted-foreground/50 font-bebas select-none pointer-events-none -z-1000">MUHAMED</div>
+        <div className="text-[130px] md:text-[280px] absolute -rotate-90 md:rotate-0 bottom-10 md:-bottom-30 -right-5 md:-right-20 opacity-4  text-muted-foreground/50 font-bebas select-none pointer-events-none -z-1000">RAZIK</div>
       </header>
     </>
   );

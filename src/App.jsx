@@ -1,7 +1,54 @@
 import React from "react";
-import Hero from "./sections/Hero";
+import Hero from "@/sections/Hero";
 import { Info } from "lucide-react";
-import Experience from "./sections/Experience";
+import Experience from "@/sections/Experience";
+import Education from "@/sections/Education";
+
+const skills = [
+  // Frontend
+  "HTML5",
+  "CSS3",
+  "JavaScript (ES6+)",
+  "React.js",
+  "Redux Toolkit",
+  "Zustand",
+  "React Router",
+  "Tailwind CSS",
+  "shadcn/ui",
+  "Bootstrap",
+  "Axios",
+
+  // Backend
+  "Node.js",
+  "Express.js",
+  "MongoDB",
+  "Mongoose",
+  "REST APIs",
+  "JWT Authentication",
+  "Role-Based Access Control",
+  "Socket.io",
+  "Stripe",
+  "Google Gemini API",
+  "Resend",
+
+  // Cloud & DevOps
+  "AWS EC2",
+  "AWS S3",
+  "AWS CloudFront",
+  "AWS Route 53",
+  "AWS Rekognition",
+  "AWS Chime SDK",
+  "GitHub Actions",
+  "DigitalOcean",
+  "Render",
+  "Vercel",
+
+  // Tools
+  "Git",
+  "GitHub",
+  "Postman",
+  "Cloudinary",
+];
 
 function App() {
   return (
@@ -23,6 +70,7 @@ function App() {
 
       <Hero />
       <Experience />
+      <Education />
 
       {/* <!-- about section --> */}
       {/* <section id="about">
@@ -82,21 +130,22 @@ function App() {
             understanding of how code works.
           </p>
           <ul className="skill-items">
-            <li>HTML & CSS</li>
-            <li>JavaScript</li>
-            <li>GitHub</li>
-            <li>Bootstrap</li>
-            <li className="not-yet">MongoDB</li>
-            <li className="not-yet">Express.js</li>
-            <li className="not-yet">Angular</li>
-            <li className="not-yet">React.js</li>
-            <li className="not-yet">Node.js</li>
+            {skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
           </ul>
         </section>
 
         {/* <!-- project section --> */}
         <section id="projects">
-          <h2>What I've been working on.</h2>
+          <div>
+            <h2 className="mb-2">What I've been working on.</h2>
+            <p className="text-sm text-amber-400/50 mb-6">
+              This section is currently under updation and currently shown are
+              old projects
+            </p>
+          </div>
+
           {/* <!-- project 1 --> */}
           <div className="projects-section">
             <div className="proj-container proj-odd">
