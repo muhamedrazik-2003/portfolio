@@ -21,12 +21,12 @@ import TypographyBackground from "../components/TypographyBackground";
 
 const navLinks = [
   { name: "experience", href: "#experience" },
-  { name: "skills", href: "#skills" },
   { name: "projects", href: "#projects" },
+  { name: "skills", href: "#skills" },
   { name: "contact", href: "#contact" },
 ];
 
-const socialLinks = [
+const socialAccountLinks = [
   { name: "GitHub", href: "https://github.com/MuhamedRazik" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/muhamed-razik/" },
   { name: "Instagram", href: "https://www.instagram.com/mohd__raziq/" },
@@ -373,7 +373,7 @@ function Hero() {
             />
 
             <div
-              className={`w-[2px] rounded-full h-40 bg-muted-foreground/50`}
+              className={`w-[2px] rounded-full h-30 bg-muted-foreground/50`}
             />
           </div>
         </div>
@@ -382,7 +382,7 @@ function Hero() {
         <div className="hidden md:flex flex-col fixed top-8 right-8 bottom-8 justify-between">
           <div className="flex flex-col items-center gap-8">
             <div
-              className={`w-[2px] rounded-full h-40 bg-muted-foreground/50`}
+              className={`w-[2px] rounded-full h-30 bg-muted-foreground/50`}
             />
 
             <IconPill
@@ -392,14 +392,14 @@ function Hero() {
               labelside="left"
             />
             <IconPill
-              link={"https://github.com/muhamedrazik-2003"}
-              Icon={MailSend}
+              link={"mailto:your-email@gmail.com?subject=Portfolio%20Inquiry"}
+              Icon={Mail}
               label={"Email"}
               labelside="left"
             />
 
             <IconPill
-              link={"https://github.com/muhamedrazik-2003"}
+              link={""}
               Icon={FileUser}
               label={"Resume"}
               labelside="left"
