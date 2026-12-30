@@ -156,7 +156,7 @@
     padding: 2px;
   }
   h3 {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 600;
   }
   h4 {
@@ -320,14 +320,12 @@
   .proj-container {
     max-width: 1020px;
     display: grid;
-    padding: 70px 40px;
+    padding: 40px 0px;
   }
   .proj-odd {
-    @apply md:grid-cols-[60%_1fr];
+    @apply md:grid-cols-[35%_1fr];
   }
-  .proj-even {
-    @apply md:grid-cols-[1fr_60%];
-  }
+
   .page-image img {
     width: 100%;
     border-radius: 10px;
