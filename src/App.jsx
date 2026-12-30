@@ -2,7 +2,6 @@ import React from "react";
 import Hero from "@/sections/Hero";
 import { Info } from "lucide-react";
 import Experience from "@/sections/Experience";
-import Education from "@/sections/Education";
 
 const skills = [
   // Frontend
@@ -70,13 +69,12 @@ function App() {
 
       <Hero />
       <Experience />
-      <Education />
 
       {/* <!-- div added for "Back to Top" button funtioning --> */}
       <div className="back-to-top">
         {/* <!--skill section  --> */}
         <section id="skills">
-          <h2 className="px-6">Skills I've Acquired.</h2>
+          <h2 className="px-6 text-2xl md:text-4xl">Skills I've Acquired.</h2>
 
           <p className="text-muted-foreground px-6">
             Throughout the years i have gained a lot of knowledge and have been

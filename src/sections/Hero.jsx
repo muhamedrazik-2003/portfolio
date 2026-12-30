@@ -20,7 +20,6 @@ import TextPill from "../components/TextPill";
 
 const navLinks = [
   { name: "experience", href: "#experience" },
-  { name: "education", href: "#education" },
   { name: "skills", href: "#skills" },
   { name: "projects", href: "#projects" },
   { name: "contact", href: "#contact" },
